@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conheça o LAMAD e o MIPA — Laboratório de Modelagem e Análise de Dados do NPDM.">
+  <title>Sobre nós — LAMAD MIPA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <div id="header-root"></div>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <svg class="page-hero__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+      </svg>
+      <h1 class="page-hero__title">Sobre nós</h1>
+      <p class="page-hero__desc">Digitalizando e democratizando o acervo paleontológico e arqueológico do Nordeste brasileiro.</p>
+    </div>
+
+    <!-- SOBRE O NPDM -->
+    <section class="sobre-section" aria-labelledby="npdm-title">
+      <h2 class="sobre-section__title" id="npdm-title">Sobre o NPDM</h2>
+      <p class="sobre-section__text">
+        O Núcleo de Pesquisa e Desenvolvimento de Medicamentos (NPDM) é vinculado à Faculdade de Medicina da Universidade Federal do Ceará (UFC) e apresenta uma estrutura multidisciplinar com potencial para promover e executar estudos científicos, prestação de serviços, desenvolvimento tecnológico, inovação e capacitação de recursos humanos para atender a pesquisa pré-clínica e clínica necessária para o desenvolvimento de novos medicamentos na indústria e em consonância com as políticas e diretrizes definidas pela Agência Nacional de Vigilância Sanitária (ANVISA), Ministério da Saúde (MS), Ministério da Ciência, Tecnologia e Inovação (MCTI), e Banco Nacional de Desenvolvimento Econômico e Social (BNDES/MDIC).
+      </p>
+      <p class="sobre-section__text">
+        O Núcleo foi inaugurado no dia 02 de fevereiro de 2015, após dez anos de planejamento, e é coordenado pelo Prof. Dr. Odorico Moraes. A estrutura de pesquisa do NPDM ocupa uma área de 10.000m² onde funcionam 24 laboratórios de pesquisa pré-clínica (Farmacologia e Toxicologia), uma unidade hospitalar, centro de Pesquisa Clínica UNIFAC-NPDM com 56 leitos, 12 consultórios exclusivamente para a pesquisa clínica, além de um consultório odontológico destinado ao estudo da saúde oral, e uma enfermaria especial para teste de novos protocolos em câncer.
+
+
+      </p>
+    </section>
+
+    <!-- SOBRE O PROJETO -->
+    <section class="sobre-section" aria-labelledby="projeto-title">
+      <h2 class="sobre-section__title" id="projeto-title">Sobre o projeto</h2>
+      <p class="sobre-section__text">
+        O LAMAD (Laboratório de Modelagem e Análise de Dados) é o braço tecnológico do NPDM. Neste projeto, estamos digitalizando o acervo do MIPA — Museu Itinerante de Paleontologia e Arqueologia.
+      </p>
+      <p class="sobre-section__text">
+        O objetivo é criar modelos 3D de alta qualidade dos artefatos e disponibilizá-los via realidade aumentada, permitindo que qualquer pessoa explore o patrimônio científico sem limitações físicas ou geográficas.
+      </p>
+    </section>
+
+    <!-- SOBRE O MIPA -->
+    <section class="sobre-section" aria-labelledby="mipa-title">
+      <h2 class="sobre-section__title" id="mipa-title">O que é o MIPA</h2>
+      <p class="sobre-section__text">
+        O Museu Itinerante de Paleontologia e Arqueologia leva artefatos arqueológicos e paleontológicos a escolas, universidades e espaços públicos do Ceará e região.
+      </p>
+      <p class="sobre-section__text">
+        Com este site, o MIPA ganha uma versão digital permanente — acessível a qualquer hora, de qualquer lugar, com modelos 3D interativos e visualização em realidade aumentada.
+      </p>
+    </section>
+
+    <!-- EQUIPE -->
+    <section class="sobre-section" aria-labelledby="equipe-title">
+      <h2 class="sobre-section__title" id="equipe-title">Equipe LAMAD</h2>
+
+      <div class="team-card">
+        <div class="team-card__avatar" aria-hidden="true">O</div>
+        <div>
+          <p class="team-card__name">Odimar Sousa Falcão Filho</p>
+          <p class="team-card__role">LAMAD · NPDM</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-card__avatar" aria-hidden="true">L</div>
+        <div>
+          <p class="team-card__name">Lorena Emanuele Pinheiro Ferreira</p>
+          <p class="team-card__role">UX/UI Design · Modelagem 3D · LAMAD</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <div id="partners-root"></div>
+  <div id="footer-root"></div>
+
+</div>
+
+<script src="assets/css/components.js"></script>
+<script>
+  document.getElementById('header-root').innerHTML = renderHeader('sobre.html');
+  document.getElementById('partners-root').innerHTML = renderPartners();
+  document.getElementById('footer-root').innerHTML = renderFooter();
+  initMenu();
+</script>
+
+</body>
+</html>

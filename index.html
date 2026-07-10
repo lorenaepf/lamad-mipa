@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MIPA — Museu Itinerante de Paleontologia e Arqueologia. Explore artefatos em 3D e realidade aumentada.">
+  <title>LAMAD — MIPA</title>
+
+  <!-- Model Viewer -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- HEADER + MENU (injetado via JS) -->
+  <div id="header-root"></div>
+
+  <main>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" aria-label="Bem-vindo ao MIPA">
+
+     
+      <div class="hero__gradient" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <div class="hero__text anim-fade-up">
+          <h1 class="hero__title">Explore artefatos arqueológicos em 3D</h1>
+          <p class="hero__subtitle">Visualize peças digitalizadas de escavações do NPDM e veja objetos em realidade aumentada no seu celular.</p>
+        </div>
+
+        <a href="acervo.html" class="hero__cta anim-fade-up anim-delay-2" aria-label="Ir para o acervo">
+          <span>Explorar artefatos</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+
+      <img
+        src="assets/images/eremotherium.png"
+        alt="Eremotherium, preguiça-gigante pré-histórica"
+        class="hero__image"
+        loading="eager"
+      >
+
+    </section>
+
+    <!-- ========== GALERIA PRÉVIA ========== -->
+    <section class="section" aria-labelledby="galeria-title">
+      <p class="section__eyebrow">Acervo digital</p>
+      <h2 class="section__title" id="galeria-title">Conheça nossos artefatos</h2>
+      <p class="section__body">Modelos 3D interativos de peças arqueológicas e paleontológicas coletadas pelo NPDM.</p>
+
+      <div class="gallery-preview" role="list">
+
+        <a href="artefato.html?id=eremotherium" class="gallery-preview__card" role="listitem" aria-label="Ver Eremotherium">
+          <model-viewer
+            src="assets/models/Eremotherium.glb"
+            alt="Modelo 3D do Eremotherium"
+            auto-rotate
+            rotation-per-second="20deg"
+            loading="lazy"
+            reveal="auto"
+            style="pointer-events: none;"
+          ></model-viewer>
+          <div class="gallery-preview__label">Eremotherium</div>
+        </a>
+
+        <a href="artefato.html?id=smilodon" class="gallery-preview__card" role="listitem" aria-label="Ver Smilodon">
+          <model-viewer
+            src="assets/models/Big_catnew.glb"
+            alt="Modelo 3D do Smilodon"
+            auto-rotate
+            rotation-per-second="20deg"
+            loading="lazy"
+            reveal="auto"
+            style="pointer-events: none;"
+          ></model-viewer>
+          <div class="gallery-preview__label">Smilodon</div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ========== SOBRE O ACERVO ========== -->
+    <section class="section" aria-labelledby="acervo-title">
+      <p class="section__eyebrow">Nosso acervo</p>
+      <h2 class="section__title" id="acervo-title">O que você vai encontrar</h2>
+      <div class="about-block">
+        <p class="about-block__text">
+          O MIPA reúne réplicas e registros digitais de artefatos arqueológicos e fósseis paleontológicos encontrados em sítios do Ceará e região. Levamos ciência a escolas, universidades e espaços públicos.
+        </p>
+        <a href="acervo.html" class="about-block__link">
+          Ver acervo completo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========== QUEM SOMOS ========== -->
+    <section class="section" aria-labelledby="quem-title">
+      <p class="section__eyebrow">LAMAD / NPDM</p>
+      <h2 class="section__title" id="quem-title">Ciência e tecnologia juntas</h2>
+      <div class="about-block">
+        <p class="about-block__text">
+          O LAMAD é o Laboratório de Modelagem e Análise de Dados do NPDM — integrando tecnologia da informação e saúde para digitalizar e democratizar o patrimônio científico.
+        </p>
+        <a href="sobre.html" class="about-block__link">
+          Conheça a equipe
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PARCEIROS (injetado via JS) -->
+  <div id="partners-root"></div>
+
+  <!-- FOOTER (injetado via JS) -->
+  <div id="footer-root"></div>
+
+</div>
+
+<script src="assets/css/components.js"></script>
+<script>
+  document.getElementById('header-root').innerHTML = renderHeader('index.html');
+  document.getElementById('partners-root').innerHTML = renderPartners();
+  document.getElementById('footer-root').innerHTML = renderFooter();
+  initMenu();
+</script>
+
+</body>
+</html>

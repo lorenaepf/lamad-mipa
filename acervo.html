@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Acervo digital do MIPA — Museu Itinerante de Paleontologia e Arqueologia.">
+  <title>Acervo — LAMAD MIPA</title>
+
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <div id="header-root"></div>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <svg class="page-hero__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+        <line x1="12" y1="22.08" x2="12" y2="12"/>
+      </svg>
+      <h1 class="page-hero__title">Acervo</h1>
+      <p class="page-hero__desc">Visualize peças digitalizadas de escavações do NPDM e veja objetos em realidade aumentada no seu celular.</p>
+    </div>
+
+    <!-- BUSCA -->
+    <div class="search-bar">
+      <div class="search-bar__input-wrap">
+        <input
+          type="search"
+          class="search-bar__input"
+          id="searchInput"
+          placeholder="Procure por nome do artefato"
+          aria-label="Buscar artefatos"
+          autocomplete="off"
+        >
+        <svg class="search-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- AVISO DE COMPATIBILIDADE DE AR -->
+    <div class="ar-info-banner">
+      <div class="ar-info-banner__box" role="note">
+        <svg class="ar-info-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <p class="ar-info-banner__text">
+          <strong>Nem todo celular roda Realidade Aumentada.</strong> O recurso de AR
+          depende do sistema e do sensor de câmera do aparelho — funciona melhor em
+          modelos mais recentes (Android com ARCore, iPhone/iPad com ARKit). Em
+          aparelhos mais antigos ou sem suporte, o botão de AR pode não aparecer ou
+          não abrir, mas a visualização 3D no navegador funciona normalmente em
+          qualquer dispositivo.
+        </p>
+      </div>
+    </div>
+
+    <!-- CARDS -->
+    <div class="cards-container" id="cardsContainer" role="list" aria-label="Artefatos do acervo" >
+
+      <!-- CARD: EREMOTHERIUM -->
+      <a href="artefato.html?id=eremotherium" class="artifact-card" role="listitem" aria-label="Ver detalhes do Eremotherium">
+        <div class="artifact-card__image-wrap">
+          <model-viewer
+            src="assets/models/Eremotherium.glb"
+            alt="Modelo 3D do Eremotherium"
+            auto-rotate
+            rotation-per-second="15deg"
+            loading="lazy"
+            reveal="auto"
+            style="pointer-events: none;"
+          ></model-viewer>
+          <div class="artifact-card__badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            11 mil a.C.
+          </div>
+        </div>
+        <div class="artifact-card__body">
+          <p class="artifact-card__name">Eremotherium</p>
+          <p class="artifact-card__origin">Nordeste do Brasil</p>
+          <p class="artifact-card__material">Paleontologia · Mamífero fóssil</p>
+        </div>
+      </a>
+
+      <!-- CARD: SMILODON -->
+      <a href="artefato.html?id=smilodon" class="artifact-card" role="listitem" aria-label="Ver detalhes do Smilodon">
+        <div class="artifact-card__image-wrap">
+          <model-viewer
+            src="assets/models/Big_catnew.glb"
+            alt="Modelo 3D do Smilodon"
+            auto-rotate
+            rotation-per-second="15deg"
+            loading="lazy"
+            reveal="auto"
+            style="pointer-events: none;"
+          ></model-viewer>
+          <div class="artifact-card__badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            10 mil a.C.
+          </div>
+        </div>
+        <div class="artifact-card__body">
+          <p class="artifact-card__name">Smilodon</p>
+          <p class="artifact-card__origin">América do Sul</p>
+          <p class="artifact-card__material">Paleontologia · Felídeo fóssil</p>
+        </div>
+      </a>
+
+      <!-- CARD: PAMPATHERIUM -->
+      <a href="artefato.html?id=pampatherium" class="artifact-card" role="listitem" aria-label="Ver detalhes do Pampatherium">
+        <div class="artifact-card__image-wrap">
+          <model-viewer
+            src="assets/models/Pampatherium.glb"
+            alt="Modelo 3D do Pampatherium"
+            auto-rotate
+            rotation-per-second="15deg"
+            loading="lazy"
+            reveal="auto"
+            style="pointer-events: none;"
+          ></model-viewer>
+          <div class="artifact-card__badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            10 mil a.C.
+          </div>
+        </div>
+        <div class="artifact-card__body">
+          <p class="artifact-card__name">Pampatherium</p>
+          <p class="artifact-card__origin">América do Sul</p>
+          <p class="artifact-card__material">Paleontologia · Mamífero fóssil</p>
+        </div>
+      </a>
+
+      <!-- CARD: GASTORNIS -->
+      <a href="artefato.html?id=gastornis" class="artifact-card" role="listitem" aria-label="Ver detalhes do Gastornis">
+        <div class="artifact-card__image-wrap">
+          <model-viewer
+            src="assets/models/Gastornis.glb"
+            alt="Modelo 3D do Gastornis"
+            auto-rotate
+            rotation-per-second="15deg"
+            loading="lazy"
+            reveal="auto"
+            style="pointer-events: none;"
+          ></model-viewer>
+          <div class="artifact-card__badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            ~55 milhões de anos
+          </div>
+        </div>
+        <div class="artifact-card__body">
+          <p class="artifact-card__name">Gastornis</p>
+          <p class="artifact-card__origin">América do Sul</p>
+          <p class="artifact-card__material">Paleontologia · Ave fóssil</p>
+        </div>
+      </a>
+
+      <!-- CARD: TRILOBITA -->
+      <a href="artefato.html?id=trilobita" class="artifact-card" role="listitem" aria-label="Ver detalhes do Trilobita">
+        <div class="artifact-card__image-wrap">
+          <model-viewer
+            src="assets/models/Trilobita.glb"
+            alt="Modelo 3D do Trilobita"
+            auto-rotate
+            rotation-per-second="15deg"
+            loading="lazy"
+            reveal="auto"
+            style="pointer-events: none;"
+          ></model-viewer>
+          <div class="artifact-card__badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            ~400 milhões de anos
+          </div>
+        </div>
+        <div class="artifact-card__body">
+          <p class="artifact-card__name">Trilobita</p>
+          <p class="artifact-card__origin">Registros fossilizados globais</p>
+          <p class="artifact-card__material">Paleontologia · Fóssil marinho</p>
+        </div>
+      </a>
+
+    </div>
+    <!-- fim cards -->
+
+  </main>
+
+  <div id="footer-root"></div>
+
+</div>
+
+<script src="assets/css/components.js"></script>
+<script>
+  document.getElementById('header-root').innerHTML = renderHeader('acervo.html');
+  document.getElementById('footer-root').innerHTML = renderFooter();
+  initMenu();
+
+  // Busca simples
+  const input = document.getElementById('searchInput');
+  const cards = document.querySelectorAll('.artifact-card');
+
+  input.addEventListener('input', () => {
+    const q = input.value.toLowerCase().trim();
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      card.style.display = text.includes(q) ? '' : 'none';
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Visualize este artefato em 3D e realidade aumentada — MIPA / LAMAD.">
+  <title>Artefato — LAMAD MIPA</title>
+
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* Back button */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-800);
+      padding: 12px 24px;
+      transition: color 0.15s;
+    }
+    .back-btn:hover { color: var(--green-primary); }
+    .back-btn svg { width: 18px; height: 18px; }
+
+    /* Model viewer grande */
+    .detail-viewer model-viewer {
+      --progress-bar-color: var(--green-primary);
+      --progress-mask: var(--gray-50);
+    }
+
+    /* AR button customizado dentro do model-viewer */
+    .detail-viewer model-viewer::part(default-ar-button) {
+      display: none; /* escondemos o padrão; usamos o nosso */
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <div id="header-root"></div>
+
+  <main id="main-content">
+
+    <a href="acervo.html" class="back-btn" aria-label="Voltar ao acervo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"/>
+        <polyline points="12 19 5 12 12 5"/>
+      </svg>
+      Acervo
+    </a>
+
+    <!-- VIEWER 3D + INFO (lado a lado no desktop) -->
+    <div class="artifact-detail-layout">
+
+    <!-- VIEWER 3D -->
+    <div class="detail-viewer">
+      <model-viewer
+        id="modelViewer"
+        src=""
+        alt=""
+        camera-controls
+        auto-rotate
+        rotation-per-second="8deg"
+        shadow-intensity="1"
+        ar
+        ar-modes="webxr scene-viewer quick-look"
+        loading="eager"
+        reveal="auto"
+      >
+        <!-- Slot para o botão de AR personalizado dentro do model-viewer -->
+        <button
+          slot="ar-button"
+          id="arButton"
+          class="detail-viewer__ar-btn"
+          aria-label="Ver em realidade aumentada"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          <span id="arButtonText">Ver em AR</span>
+        </button>
+
+      </model-viewer>
+    </div>
+
+    <!-- INFO DO ARTEFATO -->
+    <div class="detail-info">
+      <h1 class="detail-info__name" id="artifactName">—</h1>
+      <div class="detail-meta">
+        <div class="detail-meta__item">
+          <p class="detail-meta__label">Material</p>
+          <p class="detail-meta__value" id="artifactMaterial">—</p>
+        </div>
+        <div class="detail-meta__item">
+          <p class="detail-meta__label">Período</p>
+          <p class="detail-meta__value" id="artifactPeriod">—</p>
+        </div>
+        <div class="detail-meta__item">
+          <p class="detail-meta__label">Origem</p>
+          <p class="detail-meta__value" id="artifactOrigin">—</p>
+        </div>
+        <div class="detail-meta__item">
+          <p class="detail-meta__label">Classificação</p>
+          <p class="detail-meta__value" id="artifactType">—</p>
+        </div>
+        
+      </div>
+      <!-- DESCRIÇÃO -->
+        <div class="detail-description">
+      <p class="detail-description__title">Sobre este artefato</p>
+      <p class="detail-description__text" id="artifactDesc">—</p>
+    </div>
+    </div>
+
+    </div>
+
+    
+    
+
+    <!-- ARTEFATOS RELACIONADOS -->
+    <div class="related">
+      <p class="related__title">Outros do acervo</p>
+      <div class="related__list" id="relatedList" role="list"></div>
+    </div>
+
+  </main>
+
+  <div id="footer-root"></div>
+
+</div>
+
+<script src="assets/css/components.js"></script>
+<script>
+  // =============================================
+  // BASE DE DADOS DOS ARTEFATOS
+  // Para adicionar um novo artefato: adicione um
+  // objeto neste array e coloque o .glb em assets/models/
+  // =============================================
+  const ARTIFACTS = [
+    {
+      id: 'eremotherium',
+      name: 'Eremotherium',
+      model: 'assets/models/Eremotherium.glb',
+      iosSrc: 'assets/models/Eremotherium.usdz',
+      material: 'Osso fóssil',
+      period: '~ 11.000 a.C.',
+      origin: 'Nordeste do Brasil',
+      type: 'Paleontologia',
+      description: 'O Eremotherium era uma preguiça-gigante que habitou as Américas durante o Pleistoceno. Com até 6 metros de comprimento e peso estimado de 3 toneladas, era um dos maiores mamíferos terrestres da megafauna sul-americana. Alimentava-se de folhas e galhos e viveu até o final da última Era do Gelo.',
+    },
+    {
+      id: 'smilodon',
+      name: 'Smilodon',
+      model: 'assets/models/Big_catnew.glb',
+      iosSrc: 'assets/models/Big_catnew.usdz',
+      material: 'Osso fóssil',
+      period: '~ 10.000 a.C.',
+      origin: 'América do Sul',
+      type: 'Paleontologia',
+      description: 'O Smilodon, popularmente conhecido como dente-de-sabre, foi um dos mais imponentes predadores da megafauna americana. Seus caninos superiores podiam ultrapassar 28 cm. Era um predador de topo da cadeia alimentar, caçando grandes herbívoros como mastodontes e preguiças-gigantes.',
+    },
+    {
+      id: 'pampatherium',
+      name: 'Pampatherium',
+      model: 'assets/models/Pampatherium.glb',
+      iosSrc: 'assets/models/Pampatherium.usdz',
+      material: 'Osso fóssil',
+      period: '~ 10.000 a.C.',
+      origin: 'América do Sul',
+      type: 'Paleontologia',
+      description: 'O Pampatherium era um mamífero da megafauna sul-americana aparentado dos tatus atuais, coberto por uma carapaça óssea segmentada que permitia flexibilidade de movimento. Herbívoro de grande porte, habitava savanas e campos abertos, e é um dos fósseis mais representativos do Pleistoceno sul-americano.',
+    },
+    {
+      id: 'gastornis',
+      name: 'Gastornis',
+      model: 'assets/models/Gastornis.glb',
+      iosSrc: 'assets/models/Gastornis.usdz',
+      material: 'Osso fóssil',
+      period: '~ 55 milhões de anos',
+      origin: 'América do Sul',
+      type: 'Paleontologia',
+      description: 'Popularmente apelidado de "ave do terror", o Gastornis foi uma das maiores aves não voadoras que já existiram, podendo ultrapassar 2 metros de altura. Viveu no Paleoceno/Eoceno, logo após a extinção dos dinossauros não avianos, e seu bico robusto alimentou por décadas o debate entre paleontólogos sobre hábitos predadores ou herbívoros da espécie.',
+    },
+    {
+      id: 'trilobita',
+      name: 'Trilobita',
+      model: 'assets/models/Trilobita.glb',
+      iosSrc: 'assets/models/Trilobita.usdz',
+      material: 'Fóssil marinho',
+      period: '~ 400 milhões de anos',
+      origin: 'Registros fossilizados globais',
+      type: 'Paleontologia',
+      description: 'Os trilobitas foram artrópodes marinhos que dominaram os oceanos por mais de 250 milhões de anos, do Cambriano ao Permiano. Seu corpo segmentado e exoesqueleto rígido os tornam um dos fósseis mais abundantes e estudados do período Paleozoico, fundamentais para entender a evolução da vida animal na Terra antes da era dos dinossauros.',
+    },
+  ];
+
+  // =============================================
+  // INICIALIZAÇÃO DA PÁGINA
+  // =============================================
+  function init() {
+    document.getElementById('header-root').innerHTML = renderHeader('acervo.html');
+    document.getElementById('footer-root').innerHTML = renderFooter();
+    initMenu();
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const artifact = ARTIFACTS.find(a => a.id === id);
+
+    if (!artifact) {
+      window.location.href = 'acervo.html';
+      return;
+    }
+
+    // Preenche os dados
+    document.title = `${artifact.name} — LAMAD MIPA`;
+    document.querySelector('meta[name="description"]').content =
+      `${artifact.name} — ${artifact.description.slice(0, 120)}...`;
+
+    const viewer = document.getElementById('modelViewer');
+    viewer.src = artifact.model;
+    if (artifact.iosSrc) {
+      viewer.setAttribute('ios-src', artifact.iosSrc);
+    }
+    viewer.alt = `Modelo 3D de ${artifact.name}`;
+
+    // Botão de AR: se o dispositivo/navegador não suportar AR,
+    // avisamos o usuário em vez de mostrar um botão que não funciona.
+    const arButton = document.getElementById('arButton');
+    const arButtonText = document.getElementById('arButtonText');
+    function updateArButton() {
+      if (viewer.canActivateAR) {
+        arButton.classList.remove('detail-viewer__ar-btn--disabled');
+        arButtonText.textContent = 'Ver em AR';
+        arButton.removeAttribute('aria-disabled');
+      } else {
+        arButton.classList.add('detail-viewer__ar-btn--disabled');
+        arButtonText.textContent = 'Utilize o celular para ver em AR';
+        arButton.setAttribute('aria-disabled', 'true');
+      }
+    }
+    arButton.addEventListener('click', e => {
+      if (arButton.classList.contains('detail-viewer__ar-btn--disabled')) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    });
+    viewer.addEventListener('load', () => setTimeout(updateArButton, 300));
+    updateArButton();
+
+    document.getElementById('artifactName').textContent     = artifact.name;
+    document.getElementById('artifactMaterial').textContent = artifact.material;
+    document.getElementById('artifactPeriod').textContent   = artifact.period;
+    document.getElementById('artifactOrigin').textContent   = artifact.origin;
+    document.getElementById('artifactType').textContent     = artifact.type;
+    document.getElementById('artifactDesc').textContent     = artifact.description;
+
+    // Relacionados (todos exceto o atual)
+    const related = ARTIFACTS.filter(a => a.id !== id);
+    const relatedList = document.getElementById('relatedList');
+    relatedList.innerHTML = related.map(a => `
+      <a href="artefato.html?id=${a.id}" class="related-card" role="listitem" aria-label="Ver ${a.name}">
+        <div class="related-card__image">
+          <model-viewer
+            src="${a.model}"
+            alt="Modelo 3D de ${a.name}"
+            camera-controls
+            disable-zoom
+            auto-rotate
+            rotation-per-second="15deg"
+            loading="lazy"
+            reveal="interaction"
+          ></model-viewer>
+        </div>
+        <p class="related-card__label">${a.name}</p>
+      </a>
+    `).join('');
+  }
+
+  init();
+</script>
+
+</body>
+</html>
