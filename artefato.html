@@ -118,6 +118,11 @@
       <p class="detail-description__title">Sobre este artefato</p>
       <p class="detail-description__text" id="artifactDesc">—</p>
     </div>
+      <!-- CRÉDITOS DO MODELO 3D (só aparece se o artefato tiver "credit") -->
+      <div class="detail-description" id="artifactCreditBlock" hidden>
+        <p class="detail-description__title">Créditos do modelo 3D</p>
+        <p class="detail-description__text detail-credit" id="artifactCredit"></p>
+      </div>
     </div>
 
     </div>
@@ -261,6 +266,19 @@
     document.getElementById('artifactOrigin').textContent   = artifact.origin;
     document.getElementById('artifactType').textContent     = artifact.type;
     document.getElementById('artifactDesc').textContent     = artifact.description;
+
+    // Créditos: modelos de terceiros (ex.: Sketchfab) precisam citar
+    // autor, fonte e licença. Se o artefato não tiver "credit"
+    // (modelos feitos pelo LAMAD), o bloco continua escondido.
+    if (artifact.credit) {
+      const c = artifact.credit;
+      document.getElementById('artifactCredit').innerHTML =
+        `"<a href="${c.sourceUrl}" target="_blank" rel="noopener">${c.title}</a>" ` +
+        `por <a href="${c.authorUrl}" target="_blank" rel="noopener">${c.author}</a>, ` +
+        `licença <a href="${c.licenseUrl}" target="_blank" rel="noopener">${c.license}</a>` +
+        (c.note ? `. ${c.note}` : '.');
+      document.getElementById('artifactCreditBlock').hidden = false;
+    }
 
     // Relacionados (todos exceto o atual)
     const related = ARTIFACTS.filter(a => a.id !== id);
