@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cartilha Museu vai à escola — Observar, aprender e respeitar! Leia online ou baixe o PDF. MIPA / LAMAD.">
+  <title>Cartilha — LAMAD MIPA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <div id="header-root"></div>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <svg class="page-hero__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/>
+        <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>
+      </svg>
+      <h1 class="page-hero__title">Cartilha</h1>
+      <p class="page-hero__desc">Museu vai à escola — Observar, aprender e respeitar! Folheie a cartilha do MIPA aqui mesmo ou baixe o PDF.</p>
+    </div>
+
+    <!-- =============================================
+         LEITOR DA CARTILHA
+         Cada .cartilha-pagina vira uma folha do livro (biblioteca StPageFlip).
+         Para atualizar: troque as imagens em assets/cartilha/paginas/
+         e, se o número de páginas mudar, ajuste a lista abaixo.
+         ============================================= -->
+    <section class="cartilha-leitor" id="leitor" aria-label="Leitor da cartilha">
+
+      <div class="cartilha-palco" id="palco">
+        <div id="livro" aria-label="Cartilha Museu vai à escola">
+          <div class="cartilha-pagina" data-density="hard"><img src="assets/cartilha/paginas/pagina-01.webp" alt="Capa: Museu vai à escola — Observar, aprender e respeitar!"></div>
+          <div class="cartilha-pagina"><img src="assets/cartilha/paginas/pagina-02.webp" alt="Ficha técnica da cartilha"></div>
+          <div class="cartilha-pagina"><img src="assets/cartilha/paginas/pagina-03.webp" alt="Apresentação e contexto da obra"></div>
+          <div class="cartilha-pagina"><img src="assets/cartilha/paginas/pagina-04.webp" alt="Conheça a turma: Dra. Bete, Profa. Adelania, Carlinhos, Bia, Paulinho, Lucas, Pedro" loading="lazy"></div>
+          <div class="cartilha-pagina"><img src="assets/cartilha/paginas/pagina-05.webp" alt="Conheça a turma: Sebastian, Seu Odorico, Allysson, Lorena" loading="lazy"></div>
+          <div class="cartilha-pagina"><img src="assets/cartilha/paginas/pagina-06.webp" alt="História em quadrinhos: O museu vem aí!" loading="lazy"></div>
+          <div class="cartilha-pagina"><img src="assets/cartilha/paginas/pagina-07.webp" alt="História em quadrinhos: Tem lugar pra todo mundo" loading="lazy"></div>
+          <div class="cartilha-pagina"><img src="assets/cartilha/paginas/pagina-08.webp" alt="História em quadrinhos: Quando nasce um cientista" loading="lazy"></div>
+          <div class="cartilha-pagina"><img src="assets/cartilha/paginas/pagina-09.webp" alt="História em quadrinhos: Comunicar é incluir — alfabeto em Libras" loading="lazy"></div>
+          <div class="cartilha-pagina"><img src="assets/cartilha/paginas/pagina-10.webp" alt="História em quadrinhos: Olhar atento, grandes ideias" loading="lazy"></div>
+          <div class="cartilha-pagina"><img src="assets/cartilha/paginas/pagina-11.webp" alt="História em quadrinhos: Muito para contar!" loading="lazy"></div>
+          <div class="cartilha-pagina"><img src="assets/cartilha/paginas/pagina-12.webp" alt="História em quadrinhos: Um objeto, muitas histórias" loading="lazy"></div>
+          <div class="cartilha-pagina"><img src="assets/cartilha/paginas/pagina-13.webp" alt="Apoio e realização: UFC, NPDM, LABBAT, MIPA, MEC, FNDCT, MCTI, Pop Ciência, CNPq" loading="lazy"></div>
+          <div class="cartilha-pagina" data-density="hard"><img src="assets/cartilha/paginas/pagina-14.webp" alt="A ciência continua por aqui: QR codes do MIPA, LABBAT, PPGMT, PREX e UFC" loading="lazy"></div>
+        </div>
+      </div>
+
+      <!-- Setas + contador de páginas -->
+      <nav class="cartilha-controles" aria-label="Navegação da cartilha">
+        <button id="anterior" class="cartilha-controles__btn" type="button" aria-label="Página anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span id="contador" class="cartilha-controles__contador" aria-live="polite">Capa</span>
+        <button id="proxima" class="cartilha-controles__btn" type="button" aria-label="Próxima página">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </nav>
+
+      <!-- Baixar PDF / tela cheia -->
+      <div class="cartilha-acoes">
+        <a class="cartilha-acoes__btn cartilha-acoes__btn--primario" href="assets/cartilha/cartilha-museu-vai-a-escola.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Baixar PDF <small>(5,5 MB)</small>
+        </a>
+        <button id="tela-cheia" class="cartilha-acoes__btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span id="tela-cheia-label">Tela cheia</span>
+        </button>
+      </div>
+
+      <p class="cartilha-dica">Arraste o canto da página, use as setas do teclado ou toque nas laterais para folhear.</p>
+    </section>
+
+    <!-- SOBRE A CARTILHA -->
+    <section class="sobre-section" aria-labelledby="sobre-cartilha-title">
+      <h2 class="sobre-section__title" id="sobre-cartilha-title">Sobre a cartilha</h2>
+      <p class="sobre-section__text">
+        Esta publicação integra as ações educativas voltadas à democratização do conhecimento e à salvaguarda do patrimônio cultural. Ela foi elaborada para acompanhar a visita do Museu Itinerante de Paleontologia e Arqueologia e busca aproximar os estudantes das histórias preservadas nos fósseis, nos vestígios arqueológicos e nas memórias das comunidades.
+      </p>
+      <p class="sobre-section__text">
+        Em quadrinhos, a turma da Profa. Adelania recebe o museu na escola e descobre como a ciência investiga o passado, por que o patrimônio arqueológico e paleontológico precisa ser preservado e como respeitar as diferenças. A cartilha articula a educação patrimonial com a educação antirracista, as práticas anticapacitistas (com rampa de acesso e alfabeto em Libras, por exemplo) e o reconhecimento dos saberes dos povos indígenas e das comunidades.
+      </p>
+    </section>
+
+    <!-- FICHA TÉCNICA -->
+    <section class="sobre-section" aria-labelledby="ficha-title">
+      <h2 class="sobre-section__title" id="ficha-title">Ficha técnica</h2>
+      <p class="sobre-section__text"><strong>Coordenação editorial:</strong> Manoel Odorico de Moraes Filho</p>
+      <p class="sobre-section__text"><strong>Direção de arte, projeto gráfico e diagramação:</strong> Lorena Emanuele Pinheiro Ferreira</p>
+      <p class="sobre-section__text"><strong>Acompanhamento técnico:</strong> Allysson Allan de Farias, Pedro Henrique Santos Gaspar Melo, Sebastião Lacerda de Lima Filho</p>
+      <p class="sobre-section__text"><strong>Revisão de texto:</strong> Allysson Allan de Farias, Pedro Henrique Santos Gaspar Melo</p>
+      <p class="sobre-section__text"><strong>Apoio e realização:</strong> Universidade Federal do Ceará · NPDM · LABBAT · MIPA · Ministério da Educação · FNDCT · Ministério da Ciência, Tecnologia e Inovação · Pop Ciência · CNPq</p>
+      <p class="sobre-section__text">
+        <strong>Contato:</strong>
+        <a class="cartilha-link" href="https://www.instagram.com/mipa.npdm.ufc/" target="_blank" rel="noopener">@mipa.npdm.ufc</a> ·
+        <a class="cartilha-link" href="mailto:mipa@ufc.br">mipa@ufc.br</a>
+      </p>
+    </section>
+
+  </main>
+
+  <div id="footer-root"></div>
+
+</div>
+
+<script src="assets/css/components.js"></script>
+<script>
+  document.getElementById('header-root').innerHTML = renderHeader('cartilha.html');
+  document.getElementById('footer-root').innerHTML = renderFooter();
+  initMenu();
+</script>
+
+<!-- Efeito de virar página: StPageFlip (licença MIT, ver assets/vendor/LICENSE-page-flip.txt) -->
+<script src="assets/vendor/page-flip.browser.js"></script>
+<script>
+  // =============================================
+  // LEITOR DA CARTILHA
+  // Liga o StPageFlip às páginas e aos botões.
+  // =============================================
+  (function () {
+    const livroEl      = document.getElementById('livro');
+    const palco        = document.getElementById('palco');
+    const leitor       = document.getElementById('leitor');
+    const btnAnterior  = document.getElementById('anterior');
+    const btnProxima   = document.getElementById('proxima');
+    const contador     = document.getElementById('contador');
+    const btnTelaCheia = document.getElementById('tela-cheia');
+    const labelTelaCheia = document.getElementById('tela-cheia-label');
+
+    // Tamanho-base de UMA página (proporção A2 = 1 : 1,414).
+    // Com size "stretch" o livro se ajusta à largura do #palco;
+    // se couber menos de 2 páginas, mostra uma por vez (modo retrato).
+    const livro = new St.PageFlip(livroEl, {
+      width: 300,
+      height: 424,
+      size: 'stretch',
+      minWidth: 180,
+      maxWidth: 1400,
+      minHeight: 254,
+      maxHeight: 1980,
+      showCover: true,        // capa e contracapa sozinhas, o resto em pares
+      usePortrait: true,      // celular: uma página por vez
+      mobileScrollSupport: true,
+      maxShadowOpacity: 0.4,
+      flippingTime: 700,
+    });
+
+    livro.loadFromHTML(document.querySelectorAll('.cartilha-pagina'));
+
+    const total = livro.getPageCount();
+
+    // Atualiza o contador, os botões e a largura do palco
+    function atualizar() {
+      const i = livro.getCurrentPageIndex(); // começa em 0
+      const retrato = livro.getOrientation() === 'portrait';
+
+      if (palco.classList.contains('cartilha-palco--retrato') !== retrato) {
+        palco.classList.toggle('cartilha-palco--retrato', retrato);
+        setTimeout(() => livro.update(), 0); // largura mudou: recalcula
+      }
+
+      if (i === 0) {
+        contador.textContent = 'Capa';
+      } else if (i === total - 1 && (retrato || i % 2 === 1)) {
+        contador.textContent = 'Contracapa';
+      } else if (retrato) {
+        contador.textContent = `Página ${i + 1} de ${total}`;
+      } else {
+        // no modo livro aberto o índice é sempre a página da esquerda
+        const esq = i % 2 === 1 ? i : i - 1;
+        contador.textContent = `Páginas ${esq + 1}–${Math.min(esq + 2, total)} de ${total}`;
+      }
+      btnAnterior.disabled = i === 0;
+      btnProxima.disabled = i >= total - 1;
+    }
+
+    livro.on('flip', atualizar);
+    livro.on('changeOrientation', atualizar);
+    livro.on('init', atualizar);
+    atualizar();
+
+    btnAnterior.addEventListener('click', () => livro.flipPrev());
+    btnProxima.addEventListener('click', () => livro.flipNext());
+
+    // Setas do teclado
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') livro.flipNext();
+      if (e.key === 'ArrowLeft') livro.flipPrev();
+    });
+
+    // Abre direto numa página se o link tiver #pagina-7, por exemplo
+    const m = location.hash.match(/pagina-(\d+)/);
+    if (m) {
+      const n = Math.min(Math.max(parseInt(m[1], 10), 1), total);
+      livro.turnToPage(n - 1);
+      atualizar();
+    }
+
+    // Tela cheia: só o leitor (livro + controles) ocupa a tela
+    btnTelaCheia.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        leitor.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      const cheia = !!document.fullscreenElement;
+      labelTelaCheia.textContent = cheia ? 'Sair da tela cheia' : 'Tela cheia';
+      // o livro precisa recalcular o tamanho depois que o CSS muda
+      setTimeout(() => livro.update(), 100);
+    });
+
+    // Celular sem suporte a tela cheia (iPhone): esconde o botão
+    if (!leitor.requestFullscreen) btnTelaCheia.hidden = true;
+  })();
+</script>
+
+</body>
+</html>
