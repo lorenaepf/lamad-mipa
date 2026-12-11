@@ -4,6 +4,7 @@
   "rewrites": [
     { "source": "/acervo", "destination": "/acervo.html" },
     { "source": "/sobre",  "destination": "/sobre.html" },
+    { "source": "/cartilha", "destination": "/cartilha.html" },
     { "source": "/artefato", "destination": "/artefato.html" }
   ],
   "headers": [
