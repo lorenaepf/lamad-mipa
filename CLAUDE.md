@@ -33,10 +33,13 @@ lamad-mipa/
 ├── acervo.html           ← Grid de artefatos com busca
 ├── artefato.html         ← Detalhe do artefato (model-viewer + AR)
 ├── sobre.html            ← Sobre NPDM / LAMAD / MIPA + equipe
+├── cartilha.html         ← Cartilha "Museu vai à escola" (leitor folheável + PDF)
 ├── vercel.json
 └── assets/
     ├── models/            *.glb
     ├── images/            logos e imagens (logos reais já inseridas)
+    ├── cartilha/          páginas da cartilha (paginas/*.webp) + PDF
+    ├── vendor/            page-flip.browser.js (StPageFlip, MIT)
     └── css/
         ├── style.css      ← design system completo
         └── components.js  ← header, menu drawer, parceiros, footer
@@ -74,14 +77,22 @@ document.getElementById('footer-root').innerHTML = renderFooter();
 initMenu();
 ```
 
-⚠️ **Não altere esse padrão de injeção via JS sem revisar as 4 páginas** (index, acervo,
-artefato, sobre) — todas dependem da mesma estrutura de `#header-root` / `#footer-root`.
+⚠️ **Não altere esse padrão de injeção via JS sem revisar as 5 páginas** (index, acervo,
+artefato, sobre, cartilha) — todas dependem da mesma estrutura de `#header-root` / `#footer-root`.
 
 ## Como adicionar um novo artefato
 
 1. Colocar o `.glb` em `assets/models/`
 2. Adicionar o card correspondente em `acervo.html`
 3. Adicionar um objeto no array `ARTIFACTS` em `artefato.html`
+
+## Cartilha
+
+`cartilha.html` mostra a cartilha "Museu vai à escola" (fonte: repo
+OdimarFalcao/CartilhaNPDM) com efeito de virar página (StPageFlip, em
+`assets/vendor/`). Cada página é uma imagem em `assets/cartilha/paginas/`.
+Para atualizar: troque as imagens/PDF e, se o número de páginas mudar, ajuste a lista
+de `.cartilha-pagina` no HTML. `#pagina-N` no link abre direto numa página.
 
 ## Botão de AR
 

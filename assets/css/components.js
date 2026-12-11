@@ -17,6 +17,7 @@ function renderHeader(activePage = '') {
   const pages = [
     { href: 'index.html',  label: 'Início',    icon: iconHome() },
     { href: 'acervo.html', label: 'Acervo',    icon: iconBox() },
+    { href: 'cartilha.html', label: 'Cartilha', icon: iconBook() },
     { href: 'sobre.html',  label: 'Sobre nós', icon: iconGrad() },
   ];
 
@@ -135,6 +136,7 @@ function renderFooter() {
       <nav class="footer__links" aria-label="Links do rodapé">
         <a href="index.html">Início</a>
         <a href="acervo.html">Acervo</a>
+        <a href="cartilha.html">Cartilha</a>
         <a href="sobre.html">Sobre nós</a>
         <a href="#">Termos de uso</a>
         <a href="#">Política de privacidade</a>
@@ -195,4 +197,7 @@ function iconBox() {
 }
 function iconGrad() {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`;
+}
+function iconBook() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>`;
 }
