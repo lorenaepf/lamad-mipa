@@ -710,6 +710,9 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   margin-top: 16px;
 }
 .detail-description__text { font-size: 14px; line-height: 1.7; color: var(--gray-800); }
+/* Créditos do modelo 3D (autor + licença), um pouco menor que a descrição */
+.detail-credit { font-size: 13px; color: var(--gray-400); }
+.detail-credit a { color: var(--green-active); text-decoration: underline; }
 
 .related { padding: 24px var(--page-pad-mobile) 40px; }
 .related__title { font-size: 16px; font-weight: 700; color: var(--gray-800); margin-bottom: 14px; }

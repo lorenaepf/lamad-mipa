@@ -118,6 +118,11 @@
       <p class="detail-description__title">Sobre este artefato</p>
       <p class="detail-description__text" id="artifactDesc">—</p>
     </div>
+      <!-- CRÉDITOS DO MODELO 3D (só aparece se o artefato tiver "credit") -->
+      <div class="detail-description" id="artifactCreditBlock" hidden>
+        <p class="detail-description__title">Créditos do modelo 3D</p>
+        <p class="detail-description__text detail-credit" id="artifactCredit"></p>
+      </div>
     </div>
 
     </div>
@@ -200,6 +205,108 @@
       type: 'Paleontologia',
       description: 'Os trilobitas foram artrópodes marinhos que dominaram os oceanos por mais de 250 milhões de anos, do Cambriano ao Permiano. Seu corpo segmentado e exoesqueleto rígido os tornam um dos fósseis mais abundantes e estudados do período Paleozoico, fundamentais para entender a evolução da vida animal na Terra antes da era dos dinossauros.',
     },
+
+    // ---- Modelos de terceiros (Sketchfab, licença CC BY) ----
+    {
+      id: 'cranio-lucy',
+      name: 'Crânio de Lucy',
+      model: 'assets/models/CranioLucy.glb',
+      // sem iosSrc: o model-viewer gera o arquivo do iPhone sozinho
+      material: 'Réplica em resina',
+      period: '~ 3,2 milhões de anos',
+      origin: 'Hadar, Etiópia',
+      type: 'Evolução humana',
+      description: 'Réplica do crânio de Lucy (AL 288-1), o fóssil de Australopithecus afarensis encontrado em 1974 em Hadar, na Etiópia. Lucy viveu há cerca de 3,2 milhões de anos e já andava sobre duas pernas, embora tivesse um cérebro pequeno, de tamanho parecido com o de um chimpanzé. É um dos fósseis mais conhecidos da evolução humana.',
+      credit: {
+        title: 'Australopithecus afarensis skull (cast)',
+        author: 'Museo [UV] Historia Natural',
+        authorUrl: 'https://sketchfab.com/MUVHN',
+        sourceUrl: 'https://sketchfab.com/3d-models/b23a6d2543ed4bd79ff327551ea77d10',
+        license: 'CC BY 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/4.0/deed.pt-br',
+        note: 'Modelo reduzido pelo LAMAD para carregar mais rápido no celular',
+      },
+    },
+    {
+      id: 'cranio-neandertal',
+      name: 'Crânio de Neandertal',
+      model: 'assets/models/CranioNeandertal.glb',
+      // sem iosSrc: o model-viewer gera o arquivo do iPhone sozinho
+      material: 'Réplica em resina',
+      period: '~ 70 a 50 mil anos',
+      origin: 'La Ferrassie, França',
+      type: 'Evolução humana',
+      description: 'Réplica do crânio La Ferrassie 1, um Homo neanderthalensis adulto encontrado em 1909 na região da Dordonha, na França. Os neandertais viveram na Europa e na Ásia Ocidental até cerca de 40 mil anos atrás, fabricavam ferramentas de pedra, usavam o fogo e enterravam seus mortos. Conviveram e chegaram a ter filhos com o Homo sapiens.',
+      credit: {
+        title: 'Homo neanderthalensis skull (cast)',
+        author: 'Museo [UV] Historia Natural',
+        authorUrl: 'https://sketchfab.com/MUVHN',
+        sourceUrl: 'https://sketchfab.com/3d-models/a1ffe02b7e2f42ff972953484f3212d3',
+        license: 'CC BY 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/4.0/deed.pt-br',
+        note: 'Modelo reduzido pelo LAMAD para carregar mais rápido no celular',
+      },
+    },
+    {
+      id: 'cranio-paranthropus',
+      name: 'Crânio de Paranthropus',
+      model: 'assets/models/CranioParanthropus.glb',
+      // sem iosSrc: o model-viewer gera o arquivo do iPhone sozinho
+      material: 'Réplica em resina',
+      period: '~ 2 a 1,5 milhões de anos',
+      origin: 'Swartkrans, África do Sul',
+      type: 'Evolução humana',
+      description: 'Réplica do crânio SK 48 de Paranthropus robustus, encontrado em Swartkrans, na África do Sul. Os Paranthropus eram parentes próximos da nossa linhagem, com mandíbulas e dentes molares enormes e uma crista no alto do crânio onde se prendiam músculos fortes de mastigação, adaptados a uma dieta de alimentos duros.',
+      credit: {
+        title: 'Paranthropus robustus skull (cast)',
+        author: 'Museo [UV] Historia Natural',
+        authorUrl: 'https://sketchfab.com/MUVHN',
+        sourceUrl: 'https://sketchfab.com/3d-models/dc75906c0e9c4bbc9faba2a42dcc329d',
+        license: 'CC BY 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/4.0/deed.pt-br',
+        note: 'Modelo reduzido pelo LAMAD para carregar mais rápido no celular',
+      },
+    },
+    {
+      id: 'pedra-do-alexandre',
+      name: 'Pedra do Alexandre',
+      model: 'assets/models/PedraDoAlexandre.glb',
+      // sem iosSrc: o model-viewer gera o arquivo do iPhone sozinho
+      material: 'Abrigo rochoso (modelo do sítio)',
+      period: '~ 9 mil anos (ocupação mais antiga)',
+      origin: 'Carnaúba dos Dantas, RN',
+      type: 'Arqueologia',
+      description: 'Modelo 3D, feito com drone, do sítio arqueológico Pedra do Alexandre, na área arqueológica do Seridó, em Carnaúba dos Dantas (RN). O abrigo rochoso guarda pinturas rupestres e foi usado como cemitério por grupos pré-históricos. O modelo mostra o relevo do sítio e foi produzido em um projeto de iniciação científica em arqueologia da UFPE.',
+      credit: {
+        title: 'Pedra do Alexandre, Carnaúba dos Dantas - RN',
+        author: 'Arqueo3D PE',
+        authorUrl: 'https://sketchfab.com/arqueologiatridimensional',
+        sourceUrl: 'https://sketchfab.com/3d-models/eff745c6a69a496fbb0b10b1b92f4ed6',
+        license: 'CC BY 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/4.0/deed.pt-br',
+        note: 'Modelo reduzido pelo LAMAD para carregar mais rápido no celular',
+      },
+    },
+    {
+      id: 'peixe-araripe',
+      name: 'Peixe fóssil do Araripe',
+      model: 'assets/models/PeixeAraripe.glb',
+      // sem iosSrc: o model-viewer gera o arquivo do iPhone sozinho
+      material: 'Concreção calcária fóssil',
+      period: '~ 110 milhões de anos',
+      origin: 'Chapada do Araripe, CE',
+      type: 'Paleontologia',
+      description: 'Peixe fossilizado dentro de uma concreção de calcário da Bacia do Araripe, no sul do Ceará. Esses fósseis, do período Cretáceo, estão entre os mais bem preservados do mundo e são uma das marcas do patrimônio paleontológico cearense. O exemplar digitalizado faz parte da coleção tátil do Museu de Geociências da USP.',
+      credit: {
+        title: 'Fóssil de Peixe do Araripe',
+        author: 'GeoHereditas',
+        authorUrl: 'https://sketchfab.com/geohereditas',
+        sourceUrl: 'https://sketchfab.com/3d-models/d8f10872f8f54154892076ec241e71f0',
+        license: 'CC BY 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/4.0/deed.pt-br',
+        note: 'Modelo reduzido pelo LAMAD para carregar mais rápido no celular',
+      },
+    },
   ];
 
   // =============================================
@@ -261,6 +368,19 @@
     document.getElementById('artifactOrigin').textContent   = artifact.origin;
     document.getElementById('artifactType').textContent     = artifact.type;
     document.getElementById('artifactDesc').textContent     = artifact.description;
+
+    // Créditos: modelos de terceiros (ex.: Sketchfab) precisam citar
+    // autor, fonte e licença. Se o artefato não tiver "credit"
+    // (modelos feitos pelo LAMAD), o bloco continua escondido.
+    if (artifact.credit) {
+      const c = artifact.credit;
+      document.getElementById('artifactCredit').innerHTML =
+        `"<a href="${c.sourceUrl}" target="_blank" rel="noopener">${c.title}</a>" ` +
+        `por <a href="${c.authorUrl}" target="_blank" rel="noopener">${c.author}</a>, ` +
+        `licença <a href="${c.licenseUrl}" target="_blank" rel="noopener">${c.license}</a>` +
+        (c.note ? `. ${c.note}` : '.');
+      document.getElementById('artifactCreditBlock').hidden = false;
+    }
 
     // Relacionados (todos exceto o atual)
     const related = ARTIFACTS.filter(a => a.id !== id);

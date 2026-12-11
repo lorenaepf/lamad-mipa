@@ -118,6 +118,17 @@ O botão nativo do `<model-viewer>` é escondido via
 | pampatherium  | Pampatherium | Pampatherium.glb      | ~10.000 a.C.          | Paleontologia |
 | gastornis     | Gastornis    | Gastornis.glb         | ~55 milhões de anos  | Paleontologia |
 | trilobita     | Trilobita    | Trilobita.glb         | ~400 milhões de anos | Paleontologia |
+| cranio-lucy         | Crânio de Lucy         | CranioLucy.glb         | ~3,2 milhões de anos | Evolução humana |
+| cranio-neandertal   | Crânio de Neandertal   | CranioNeandertal.glb   | ~70 a 50 mil anos    | Evolução humana |
+| cranio-paranthropus | Crânio de Paranthropus | CranioParanthropus.glb | ~2 a 1,5 milhões     | Evolução humana |
+| pedra-do-alexandre  | Pedra do Alexandre     | PedraDoAlexandre.glb   | ~9 mil anos          | Arqueologia     |
+| peixe-araripe       | Peixe fóssil do Araripe| PeixeAraripe.glb       | ~110 milhões de anos | Paleontologia   |
+
+Os 5 últimos são modelos de terceiros do Sketchfab (licença CC BY 4.0). Cada um tem um
+campo `credit` no array `ARTIFACTS` (autor, link e licença), mostrado na página do
+artefato — **obrigatório** para qualquer modelo que não seja do LAMAD. Antes de
+adicionar, reduza o arquivo (alvo: até ~5 MB), por exemplo com `gltf-transform`
+(simplify + texturas 2048px em JPEG + Draco).
 
 ## Equipe LAMAD
 
